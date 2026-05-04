@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МАТРИЦА // ЭТАП 5</title>
+<link rel="stylesheet" href="css/matrix.css">
+<style>
+  .phone-block {
+    background: rgba(0,10,0,0.9);
+    border: 1px solid var(--green-dark);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.9;
+    position: relative;
+  }
+  .phone-ring {
+    font-family: 'VT323', monospace;
+    font-size: 1.1rem;
+    color: var(--green);
+    letter-spacing: 0.2em;
+    animation: blink 1.5s step-end infinite;
+  }
+  .ship-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4px; margin: 0.8rem 0;
+  }
+  .ship-cell {
+    background: rgba(0,12,0,0.9);
+    border: 1px solid var(--green-dark);
+    padding: 0.4rem 0.6rem;
+    font-size: 0.65rem;
+  }
+  .ship-cell .lbl { color: var(--text-dim); display: block; font-size: 0.58rem; letter-spacing: 0.12em; }
+  .ship-cell .val { color: var(--green); font-size: 0.82rem; margin-top: 0.1rem; }
+  .ship-cell .val.warn { color: var(--amber); }
+  .packet-box {
+    border: 1px solid var(--amber);
+    padding: 1.2rem;
+    margin: 1rem 0;
+    text-align: center;
+    position: relative;
+  }
+  .packet-box::before {
+    content: 'ПЕРЕХВАЧЕННЫЙ ПАКЕТ';
+    position: absolute; top: -0.55rem; left: 50%; transform: translateX(-50%);
+    background: var(--bg); padding: 0 0.5rem;
+    font-size: 0.58rem; letter-spacing: 0.2em; color: var(--amber);
+  }
+  .hex-big {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.4rem;
+    color: var(--amber);
+    letter-spacing: 0.3em;
+    text-shadow: 0 0 12px rgba(255,191,0,0.3);
+  }
+</style>
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="ascii-rabbit"> /\ /\<br>( o.o )<br> > ^ <</div>
+<div class="page">
+  <div class="terminal fade-in">
+    <div class="terminal-header">
+      <div class="terminal-dot active"></div><div class="terminal-dot active"></div><div class="terminal-dot active"></div>
+      <span class="terminal-title">NEBUCHADNEZZAR OS // ЗАЩИЩЁННЫЙ КАНАЛ</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-segment done"></div><div class="progress-segment done"></div>
+      <div class="progress-segment done"></div><div class="progress-segment done"></div>
+      <div class="progress-segment current"></div>
+      <div class="progress-segment"></div><div class="progress-segment"></div>
+      <div class="progress-segment"></div>
+    </div>
+    <p class="stage-label">// ЭТАП 05 ИЗ 08 //</p>
+    <h1 class="glitch" data-text="ЗВОНОК">ЗВОНОК</h1>
+
+    <div class="ship-grid">
+      <div class="ship-cell"><span class="lbl">КОРАБЛЬ</span><span class="val">НАВУХОДОНОСОР</span></div>
+      <div class="ship-cell"><span class="lbl">ПРОТОКОЛ</span><span class="val">НЕИЗВЕСТНЫЙ</span></div>
+      <div class="ship-cell"><span class="lbl">СТАТУС</span><span class="val warn">ЗАШИФРОВАНО</span></div>
+      <div class="ship-cell"><span class="lbl">КЛЮЧ</span><span class="val warn">НЕИЗВЕСТНЫЙ</span></div>
+    </div>
+
+    <div class="phone-block">
+      Телефон звонит. Агент Смит набирает номер снова и снова.<br>
+      <span class="phone-ring">RING... RING... RING...</span><br>
+      <br>
+      Нео поднимает трубку.<br>
+      Голос Морфеуса в эфире: <em>«С этой комнаты всё началось. Повтори её номер — и шум исчезнет.»</em><br>
+      «Это не настоящий звонок. Вычти шум — найдёшь слово.»
+    </div>
+
+    <div class="packet-box">
+      <p style="font-size:0.6rem;color:var(--text-dim);margin-bottom:0.5rem;">7 БАЙТ · CP1251</p>
+      <div class="hex-big">E3 &nbsp; F5 &nbsp; FA &nbsp; F4 &nbsp; E4 &nbsp; FF &nbsp; FC</div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">&gt; РАСШИФРОВАННОЕ СЛОВО:</label>
+      <input class="matrix-input" id="answer" type="text" placeholder="_______"
+             maxlength="20" autocomplete="off" spellcheck="false"
+             onkeydown="if(event.key==='Enter')checkAnswer()">
+    </div>
+    <div style="margin-top:1rem;">
+      <button class="btn btn-primary" onclick="checkAnswer()">[ УСТАНОВИТЬ СВЯЗЬ ]</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+<script src="js/matrix-core.js"></script>
+<script>
+const ANSWER='ТЕЛЕФОН';
+function checkAnswer(){
+  const val=norm(document.getElementById('answer').value);
+  const fb=document.getElementById('feedback');
+  if(val===ANSWER){
+    showFeedback(fb,'success','[ '+ANSWER+' ]<br>СИНХРОНИЗАЦИЯ ЗАВЕРШЕНА. ЗАПОМНИ.<br><br>ПЕРЕХОД...');
+    markDone(5); localStorage.setItem('word_5',ANSWER);
+    document.getElementById('answer').disabled=true; goToStage(6);
+  } else { showFeedback(fb,'error',randErr()); document.getElementById('answer').value=''; document.getElementById('answer').focus(); }
+}
+</script>
+</body>
+</html>

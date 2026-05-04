@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МАТРИЦА // ЭТАП 8</title>
+<link rel="stylesheet" href="css/matrix.css">
+<style>
+  #final-content { display: none; }
+  .final-box {
+    background: rgba(0, 20, 0, 0.9);
+    border: 1px solid var(--green);
+    box-shadow: 0 0 40px var(--green-glow);
+    padding: 2rem;
+    white-space: pre-wrap;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: var(--white);
+    max-height: 60vh;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+  }
+</style>
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="ascii-rabbit"> /\ /\<br>( o.o )<br> > ^ <</div>
+<div class="page">
+  <div class="terminal fade-in" id="main-terminal">
+    <div class="terminal-header">
+      <div class="terminal-dot active"></div>
+      <div class="terminal-dot active"></div>
+      <div class="terminal-dot active"></div>
+      <span class="terminal-title">NEBUCHADNEZZAR OS // ВЫХОД</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-segment done"></div><div class="progress-segment done"></div>
+      <div class="progress-segment done"></div><div class="progress-segment done"></div>
+      <div class="progress-segment done"></div><div class="progress-segment done"></div>
+      <div class="progress-segment done"></div><div class="progress-segment current"></div>
+    </div>
+    <p class="stage-label">// ЭТАП 08 ИЗ 08 // ПОСЛЕДНИЙ КЛЮЧ</p>
+    <h1 class="glitch" data-text="РЕАЛЬНОСТЬ">РЕАЛЬНОСТЬ</h1>
+
+    <div class="prompt-block">
+      <p class="no-arrow">Теперь соедини всё, что нашёл. В том же порядке, в каком встречал.</p>
+      <p class="no-arrow">Введи единую строку — и Матрица раскроет последнюю тайну.</p>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">&gt; ПАРОЛЬ:</label>
+      <input class="matrix-input" id="password" type="text"
+             placeholder="_________________________"
+             autocomplete="off" spellcheck="false"
+             onkeydown="if(event.key==='Enter')decrypt()">
+    </div>
+
+    <div style="margin-top:1rem;">
+      <button class="btn btn-primary" style="font-size:1rem;padding:.7rem 1.8rem;" onclick="decrypt()">[ РАСШИФРОВАТЬ ]</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div id="final-content" class="terminal fade-in" style="margin-top:2rem;max-width:780px;width:100%;">
+    <div class="terminal-header">
+      <div class="terminal-dot active"></div>
+      <div class="terminal-dot active"></div>
+      <div class="terminal-dot active"></div>
+      <span class="terminal-title">МАТРИЦА ОТКЛЮЧЕНА // ДОБРО ПОЖАЛОВАТЬ В РЕАЛЬНЫЙ МИР</span>
+    </div>
+    <div class="final-box" id="final-text"></div>
+  </div>
+</div>
+
+<script src="js/matrix-core.js"></script>
+<script>
+const CT = '5yzniE2/ZXBK1EuNBhQ96/YtgD/OwXauMw6WZYBuTKBCcglbfBrwhSO0yUTWw57IQjRxeCKFm/CbD+6gANvbEeOuvgiRcLt3aMgrP44e2LZRH+3p0RLHQFesrUA8WpMAETPCLCsKnDa8ABjrDchNMYKpRduRW896zFUkYmB9Cri3C1mD2U9Zl8NAmb9vu8+4b6oB0mcst/f17cR2hP3qX4jWUZERt/1m2caqagTiYUKk2D7aH2L6NIoB/1apf/kYHvYxEhDvxGpA2rlHqnGnE0ZGA4zsHmxBvrjo6tE/dYy16iZDYYgya+hSiZXMSdkzhdUsz/1U18mrzlbx1QJU47anWHpRz25VVKastA7z9OLtqcqGryi6ubKWP5sC9Vm150GyT6cDhyVt/u63QQyIYqlwYzUUndMu4j9g1zzlzHoLY5/R67r5/mfjja6ivGhxZK7D3IACJThYbQc4MUrRxQghncSEUvk7S9FENcielVNNpWuDlqoBHhEeD6YbYNAAoB3/km9dGnM+qnZixrHN5l0o+mOlNkjaTpMpzjA9icKmG+7MVsEilnwGHKWKLLkJ7mCrRHo8mP6JpRyfzXjwJ0lYyHJTqUOVIs3zsdes0N4my5semiJfw3jj54ZDl6D6E99/1wZvzYd8J+QuK/YWmTCRP9w5gK8lkRrZXFogxQ2StthMP1cZhtsLPrNpqQmu0kgvjnygxol521DvFlZh5FrvX4CyiMEW4J2elyAkbUwC4kWfjQVIXd9Ypf4KINt7fQCR1aUy9dj3ROtUlxjqDE36tLF8s+alZcaztNTIL6bPsLXKeXCIYaaN+0b7bRDrfd5BKg5FEFDm8uEXol4IUmGpWLG0ErVEDXo1ef2si50cPow/zmd9cPYoyDoJOHCsMtGZZwsVCRaECo5S0on5AG0TZENqjVHXhCQ+TWQe/BA3mW/vq1G5z7V9Caiamg4CQysmNIGSYSZ8ZgWqNgZIcrICyen7z64xyLhht1vo7nWDCwOUOgiVYEuqxeR7CspZDrc7jQpO9vi8ij8GdNuteGHRzKMSbyjTik66HSpAKSQqKfzH9oWjHWSoaqUo/ixNHiqK698hDtXOnEyFDsHj5WlFDzbti1pycUBCx6291Zo8ZUZc84b3yzZ8IbIRAHPcGC7cAxj5qiRQLwmrbsQKoxT6lESJ8r0L51ZzNdgzgcH3UNpG1JElq22zGfq3YW9k44JpelCF7RYfyhcmMKjSmX0Ht6uNKknpe1iN6XHSeNDqDNtTDvPj3+KrUx+FSTOROMQgBLJsBS6nejbnPCKUF6FjJWk0GudPyy7wcL8/IFyDA9HvMrxNyM0Et3E2kdirkJXnraBmQ+hcYL+ylf8UmU+Be+sbDY+zMu9f6aAREarLThcw77vZVMoVTm1lxO4eMNV9DDNntKH+nPmWMNniqvDjMWgo7neG56gNF0cb7okIVidPWSVGRFHmbPjKCAxTT10W1zia3vv97/7MPdMBnCgZa6yDICdUTHS2y0/Z/BXBEHPtyV+u3V3CAbws1ICwY4aYih6OR7T0MiSlXCKbWw+2r7B+mqE32V0SztW41+Q=';
+
+const wordKeys = { 2: 'word_2', 3: 'word_3', 4: 'word_4', 5: 'word_5', 6: 'word_6', 7: 'word_7' };
+
+function decrypt() {
+  const pw = norm(document.getElementById('password').value);
+  const fb = document.getElementById('feedback');
+  if (!pw) { showFeedback(fb, 'error', 'Введи пароль.'); return; }
+  let expected = '';
+  for (let i = 2; i <= 7; i++) {
+    const w = localStorage.getItem(wordKeys[i]);
+    if (!w) { showFeedback(fb, 'error', 'Не все слова собраны. Вернись на предыдущие этапы.'); return; }
+    expected += w;
+  }
+  if (pw !== expected) {
+    showFeedback(fb, 'error', 'Неверный пароль. Попробуй ещё раз.');
+    document.getElementById('password').value = '';
+    document.getElementById('password').focus();
+    return;
+  }
+  (async () => {
+    try {
+      const kb = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
+      const ak = await crypto.subtle.importKey('raw', kb, 'AES-CBC', false, ['decrypt']);
+      const d = base64ToBytes(CT);
+      const plain = new TextDecoder('utf-8').decode(await crypto.subtle.decrypt({ name: 'AES-CBC', iv: d.slice(0, 16) }, ak, d.slice(16)));
+      showFeedback(fb, 'success', 'Пароль принят. Расшифровка завершена.');
+      markDone(8);
+      document.getElementById('password').disabled = true;
+      setTimeout(() => showFinal(plain), 1200);
+    } catch (e) { showFeedback(fb, 'error', 'Ошибка расшифровки.'); }
+  })();
+}
+
+function base64ToBytes(base64) { const bin = atob(base64); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return bytes; }
+
+function showFinal(text) {
+  const el = document.getElementById('final-content');
+  el.style.display = 'block';
+  el.scrollIntoView({ behavior: 'smooth' });
+  const t = document.getElementById('final-text');
+  t.textContent = '';
+  let i = 0;
+  const iv = setInterval(() => {
+    t.textContent += text[i++];
+    t.scrollTop = t.scrollHeight;
+    if (i >= text.length) {
+      clearInterval(iv);
+      document.getElementById('matrix-canvas').style.opacity = '0.75';
+      setTimeout(() => { document.getElementById('matrix-canvas').style.opacity = '0.18'; }, 4000);
+    }
+  }, 14);
+}
+</script>
+</body>
+</html>

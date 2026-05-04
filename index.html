@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МАТРИЦА // ПРОТОКОЛ "НЕО"</title>
+<link rel="stylesheet" href="css/matrix.css">
+<style>
+  .boot-screen { text-align: center; }
+  .boot-text { font-size: 0.85rem; color: var(--text-dim); line-height: 2; margin: 1.5rem 0; }
+  .boot-text span { color: var(--green); }
+  .big-title {
+    font-family: 'VT323', monospace;
+    font-size: clamp(3rem, 12vw, 7rem);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin: 1rem 0;
+    text-shadow: 0 0 30px var(--green), 0 0 60px var(--green-glow);
+    animation: flicker 6s infinite;
+  }
+  .subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+  }
+  @keyframes flicker {
+    0%,100%{opacity:1} 92%{opacity:1} 93%{opacity:0.4} 94%{opacity:1} 96%{opacity:0.7} 97%{opacity:1}
+  }
+  .loading-bar {
+    width: 100%;
+    height: 2px;
+    background: var(--green-dark);
+    margin: 1.5rem 0;
+    overflow: hidden;
+  }
+  .loading-fill {
+    height: 100%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    width: 0%;
+    transition: width 2s ease;
+  }
+  .enter-btn {
+    font-family: 'VT323', monospace;
+    font-size: 1.8rem;
+    letter-spacing: 0.2em;
+    padding: 0.8rem 2.5rem;
+    border: 1px solid var(--green);
+    background: transparent;
+    color: var(--green);
+    cursor: pointer;
+    text-shadow: 0 0 10px var(--green);
+    box-shadow: 0 0 20px var(--green-glow);
+    transition: all 0.3s;
+    display: none;
+  }
+  .enter-btn:hover {
+    background: rgba(0,255,65,0.1);
+    box-shadow: 0 0 40px var(--green-glow);
+    transform: scale(1.03);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+<div class="scanlines"></div>
+
+<div class="page">
+  <div class="terminal boot-screen fade-in" style="max-width:680px;">
+
+    <div class="terminal-header">
+      <div class="terminal-dot active"></div>
+      <div class="terminal-dot"></div>
+      <div class="terminal-dot"></div>
+      <span class="terminal-title">NEBUCHADNEZZAR OS v3.14 // BOOT SEQUENCE</span>
+    </div>
+
+    <div class="big-title glitch" data-text="МАТРИЦА">МАТРИЦА</div>
+    <p class="subtitle">ПРОТОКОЛ &nbsp;·&nbsp; "НЕО" &nbsp;·&nbsp; АКТИВИРОВАН</p>
+
+    <div class="boot-text" id="boot-log">
+      <div>> ИНИЦИАЛИЗАЦИЯ СИСТЕМЫ...<span id="b1"></span></div>
+      <div id="b2" style="opacity:0">> ЗАГРУЗКА МОДУЛЕЙ МАТРИЦЫ...<span style="color:var(--green)">OK</span></div>
+      <div id="b3" style="opacity:0">> ОБНАРУЖЕНА АНОМАЛИЯ В СЕКТОРЕ 7G...</div>
+      <div id="b4" style="opacity:0">> АКТИВАЦИЯ ПРОТОКОЛА "НЕО"...<span style="color:var(--green)">OK</span></div>
+      <div id="b5" style="opacity:0">> ЦЕЛЕВОЙ СУБЪЕКТ ИДЕНТИФИЦИРОВАН.</div>
+      <div id="b6" style="opacity:0">> ТЕСТИРОВАНИЕ НАЧИНАЕТСЯ ЧЕРЕЗ 3...2...1...</div>
+    </div>
+
+    <div class="loading-bar"><div class="loading-fill" id="load-fill"></div></div>
+
+    <button class="enter-btn" id="enter-btn" onclick="startQuest()">[ НАЧАТЬ ИНИЦИАЦИЮ ]</button>
+
+    <p style="font-size:0.65rem;color:var(--green-dark);margin-top:2rem;line-height:1.8;">
+      СИСТЕМА ОБНАРУЖИЛА ТВОЙ ПОТЕНЦИАЛ. ПУТИ НАЗАД НЕТ.<br>
+      КРАСНАЯ ТАБЛЕТКА УЖЕ ЖДЁТ.
+    </p>
+
+  </div>
+</div>
+
+<script src="js/matrix-core.js"></script>
+<script>
+function bootSeq() {
+  const delays = [400, 900, 1400, 1900, 2500, 3100];
+  const els = ['b2','b3','b4','b5','b6'];
+  const b1 = document.getElementById('b1');
+  setTimeout(() => { b1.textContent = 'OK'; b1.style.color = 'var(--green)'; }, 600);
+  els.forEach((id, i) => {
+    setTimeout(() => {
+      document.getElementById(id).style.opacity = '1';
+      document.getElementById(id).style.animation = 'fadeIn 0.4s ease';
+    }, delays[i]);
+  });
+  setTimeout(() => { document.getElementById('load-fill').style.width = '100%'; }, 500);
+  setTimeout(() => {
+    document.getElementById('enter-btn').style.display = 'inline-block';
+    document.getElementById('enter-btn').style.animation = 'fadeIn 0.6s ease';
+  }, 3600);
+}
+function startQuest() { window.location.href = 'init.html'; }
+window.addEventListener('load', () => setTimeout(bootSeq, 300));
+</script>
+</body>
+</html>

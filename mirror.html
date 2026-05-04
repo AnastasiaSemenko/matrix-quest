@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МАТРИЦА // ЭТАП 2</title>
+<link rel="stylesheet" href="css/matrix.css">
+<style>
+  .mirror-box {
+    background: rgba(0,10,0,0.9);
+    border: 1px solid var(--green-dim);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.9;
+    position: relative;
+  }
+  .mirror-box::before {
+    content: '⚠ ЗЕРКАЛЬНЫЙ КАНАЛ';
+    position: absolute; top: -0.55rem; left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg); padding: 0 0.5rem;
+    font-size: 0.58rem; letter-spacing: 0.2em;
+    color: var(--green-dim);
+  }
+  .cipher-display {
+    text-align: center;
+    padding: 1.4rem;
+    border: 1px solid var(--amber);
+    margin: 1.2rem 0;
+  }
+  .cipher-big {
+    font-family: 'VT323', monospace;
+    font-size: 3.2rem;
+    color: var(--amber);
+    letter-spacing: 0.25em;
+    text-shadow: 0 0 20px rgba(255,191,0,0.4);
+  }
+</style>
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="ascii-rabbit"> /\ /\<br>( o.o )<br> > ^ <</div>
+<div class="page">
+  <div class="terminal fade-in">
+    <div class="terminal-header">
+      <div class="terminal-dot active"></div>
+      <div class="terminal-dot active"></div>
+      <div class="terminal-dot"></div>
+      <span class="terminal-title">NEBUCHADNEZZAR OS // ПЕРЕХВАТ СИГНАЛА</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-segment done"></div>
+      <div class="progress-segment current"></div>
+      <div class="progress-segment"></div>
+      <div class="progress-segment"></div>
+      <div class="progress-segment"></div>
+      <div class="progress-segment"></div>
+      <div class="progress-segment"></div>
+      <div class="progress-segment"></div>
+    </div>
+    <p class="stage-label">// ЭТАП 02 ИЗ 08 // ЗАЗЕРКАЛЬЕ</p>
+    <h1 class="glitch" data-text="ОТРАЖЕНИЕ">ОТРАЖЕНИЕ</h1>
+
+    <div class="mirror-box">
+      Танк перехватил странный пакет.<br>
+      Агенты используют зеркальный канал — он не для людей.<br>
+    </div>
+
+    <div class="prompt-block">
+      <p>ПЕРЕХВАЧЕННОЕ СЛОВО:</p>
+    </div>
+
+    <div class="cipher-display">
+      <div class="cipher-big">ЧЪОФЯУР</div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">&gt; РАСШИФРОВАННОЕ СЛОВО:</label>
+      <input class="matrix-input" id="answer" type="text" placeholder="________"
+             maxlength="20" autocomplete="off" spellcheck="false"
+             onkeydown="if(event.key==='Enter')checkAnswer()">
+    </div>
+    <div style="margin-top:1rem;">
+      <button class="btn btn-primary" onclick="checkAnswer()">[ ОТРАЗИТЬ ]</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+<script src="js/matrix-core.js"></script>
+<script>
+const ANSWER = 'ЗЕРКАЛО';
+const FULL_ABC = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+function checkAnswer() {
+  const val = norm(document.getElementById('answer').value);
+  const fb = document.getElementById('feedback');
+  if (val === ANSWER) {
+    showFeedback(fb, 'success', '[ ' + ANSWER + ' ]<br>МОРФЕУС: «Ты увидел отражение. Запомни это слово.»<br><br>ПЕРЕХОД...');
+    markDone(2);
+    localStorage.setItem('word_2', ANSWER);
+    document.getElementById('answer').disabled = true;
+    goToStage(3);
+  } else {
+    showFeedback(fb, 'error', randErr());
+    document.getElementById('answer').value = '';
+    document.getElementById('answer').focus();
+  }
+}
+</script>
+</body>
+</html>

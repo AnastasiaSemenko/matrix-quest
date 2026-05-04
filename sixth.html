@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МАТРИЦА // ЭТАП 6</title>
+<link rel="stylesheet" href="css/matrix.css">
+<style>
+  .coord-block {
+    background: rgba(0,10,0,0.95);
+    border: 1px solid var(--green-dim);
+    padding: 1.3rem;
+    margin: 1rem 0;
+    position: relative;
+  }
+  .coord-block::before {
+    content: 'ЗАШИФРОВАННЫЕ ДАННЫЕ // HEX · ASCII';
+    position: absolute; top: -0.55rem; left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg); padding: 0 0.5rem;
+    font-size: 0.58rem; letter-spacing: 0.2em;
+    color: var(--green-dim);
+  }
+  .hex-stream {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--green);
+    letter-spacing: 0.12em;
+    line-height: 2.2;
+    word-break: break-all;
+    text-shadow: 0 0 6px rgba(0,255,65,0.2);
+  }
+  .neutral-block {
+    background: rgba(0,15,0,0.8);
+    border: 1px solid var(--green-dark);
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.9;
+  }
+</style>
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="ascii-rabbit"> /\ /\<br>( o.o )<br> > ^ <</div>
+<div class="page">
+  <div class="terminal fade-in">
+    <div class="terminal-header">
+      <div class="terminal-dot active"></div>
+      <div class="terminal-dot active"></div>
+      <div class="terminal-dot active"></div>
+      <span class="terminal-title">NEBUCHADNEZZAR OS // ПАКЕТ ДАННЫХ</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-segment done"></div><div class="progress-segment done"></div>
+      <div class="progress-segment done"></div><div class="progress-segment done"></div>
+      <div class="progress-segment done"></div><div class="progress-segment current"></div>
+      <div class="progress-segment"></div><div class="progress-segment"></div>
+    </div>
+    <p class="stage-label">// ЭТАП 06 ИЗ 08 // ШЕСТОЙ</p>
+    <h1 class="glitch" data-text="НЕИЗВЕСТНОСТЬ">НЕИЗВЕСТНОСТЬ</h1>
+
+    <div class="neutral-block">
+      Перехвачен пакет. Каждый байт — информация.<br>
+      Расшифруй. Найди, что означает этот код.<br>
+    </div>
+
+    <div class="coord-block">
+      <div class="hex-stream">
+        33 37 2E 32 39 38 32 2C 2D 31 31 33 2E 30 32 36 33
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">&gt; ОТВЕТ:</label>
+      <input class="matrix-input" id="answer" type="text" placeholder="______"
+             maxlength="30" autocomplete="off" spellcheck="false"
+             onkeydown="if(event.key==='Enter')checkAnswer()">
+    </div>
+    <div style="margin-top:1rem;">
+      <button class="btn btn-primary" onclick="checkAnswer()">[ ПОДТВЕРДИТЬ ]</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+<script src="js/matrix-core.js"></script>
+<script>
+const ANSWER = 'ЗИОН';
+function checkAnswer() {
+  const val = norm(document.getElementById('answer').value);
+  const fb = document.getElementById('feedback');
+  if (val === ANSWER || val === 'ZION') {
+    showFeedback(fb, 'success', '[ ' + ANSWER + ' ]<br>ПАКЕТ РАСШИФРОВАН. ЗАПОМНИ.<br><br>ПЕРЕХОД...');
+    markDone(6);
+    localStorage.setItem('word_6', ANSWER);
+    document.getElementById('answer').disabled = true;
+    goToStage(7);
+  } else {
+    showFeedback(fb, 'error', randErr());
+    document.getElementById('answer').value = '';
+    document.getElementById('answer').focus();
+  }
+}
+</script>
+</body>
+</html>

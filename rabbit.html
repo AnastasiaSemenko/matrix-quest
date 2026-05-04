@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МАТРИЦА // ЭТАП 7</title>
+    <link rel="stylesheet" href="css/matrix.css">
+    <style>
+        .time-table {
+            background: rgba(0,15,0,0.9);
+            border: 1px solid var(--green-dim);
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+        .time-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+        .time-table th, .time-table td {
+            padding: 0.6rem 0.4rem;
+            text-align: center;
+            border-bottom: 1px solid var(--green-dark);
+            color: var(--text-dim);
+        }
+        .time-table th {
+            color: var(--green);
+            letter-spacing: 0.1em;
+            font-weight: normal;
+        }
+        .time-table .time {
+            font-family: 'VT323', monospace;
+            font-size: 1.2rem;
+            color: var(--amber);
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="ascii-rabbit"> /\ /\<br>( o.o )<br> > ^ <</div>
+    <div class="page">
+        <div class="terminal fade-in">
+            <div class="terminal-header">
+                <div class="terminal-dot active"></div>
+                <div class="terminal-dot active"></div>
+                <div class="terminal-dot active"></div>
+                <span class="terminal-title">NEBUCHADNEZZAR OS // ПОТОК ВРЕМЕНИ</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-segment done"></div>
+                <div class="progress-segment done"></div>
+                <div class="progress-segment done"></div>
+                <div class="progress-segment done"></div>
+                <div class="progress-segment done"></div>
+                <div class="progress-segment done"></div>
+                <div class="progress-segment current"></div>
+                <div class="progress-segment"></div>
+            </div>
+            <p class="stage-label">// ЭТАП 07 ИЗ 08 // БЕЛЫЙ КРОЛИК</p>
+            <h1 class="glitch" data-text="ВРЕМЯ">ВРЕМЯ</h1>
+
+            <div class="prompt-block">
+                <p>Белый Кролик всё время смотрит на часы. Что он видит?</p>
+            </div>
+
+            <div class="time-table">
+                <table>
+                    <thead>
+                        <tr><th>№</th><th>ВРЕМЯ (ЧЧ:ММ:СС)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td class="time">01:02:14</td></tr>
+                        <tr><td>2</td><td class="time">01:03:14</td></tr>
+                        <tr><td>3</td><td class="time">01:02:13</td></tr>
+                        <tr><td>4</td><td class="time">00:01:01</td></tr>
+                        <tr><td>5</td><td class="time">01:05:15</td></tr>
+                        <tr><td>6</td><td class="time">00:02:06</td></tr>
+                        <tr><td>7</td><td class="time">00:01:04</td></tr>
+                        <tr><td>8</td><td class="time">00:01:05</td></tr>
+                        <tr><td>9</td><td class="time">01:02:12</td></tr>
+                        <tr><td>10</td><td class="time">00:02:08</td></tr>
+                        <tr><td>11</td><td class="time">00:01:05</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">&gt; СЛОВО (11 БУКВ):</label>
+                <input class="matrix-input" id="answer" type="text" placeholder="___________"
+                       maxlength="20" autocomplete="off" spellcheck="false"
+                       onkeydown="if(event.key==='Enter')checkAnswer()">
+            </div>
+            <div style="margin-top:1rem;">
+                <button class="btn btn-primary" onclick="checkAnswer()">[ ПРИНЯТЬ ]</button>
+            </div>
+            <div class="feedback" id="feedback"></div>
+        </div>
+    </div>
+
+    <script src="js/matrix-core.js"></script>
+    <script>
+        const ANSWER = 'ПРОБУЖДЕНИЕ';
+        function checkAnswer() {
+            const val = norm(document.getElementById('answer').value);
+            const fb = document.getElementById('feedback');
+            if (val === ANSWER) {
+                showFeedback(fb, 'success', '[ ' + ANSWER + ' ]<br>Ты услышал время. Финальный замок ждёт.<br><br>ПЕРЕХОД...');
+                markDone(7);
+                localStorage.setItem('word_7', ANSWER);
+                document.getElementById('answer').disabled = true;
+                goToStage(8);
+            } else {
+                showFeedback(fb, 'error', randErr());
+                document.getElementById('answer').value = '';
+                document.getElementById('answer').focus();
+            }
+        }
+    </script>
+</body>
+</html>

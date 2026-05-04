@@ -1,0 +1,448 @@
+/* ═══════════════════════════════════════════════════════
+   MATRIX QUEST — Core Styles
+   ═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+
+:root {
+  --green:       #00FF41;
+  --green-dim:   #00CC33;
+  --green-dark:  #003B00;
+  --green-glow:  #00FF4133;
+  --bg:          #000000;
+  --text:        #00FF41;
+  --text-dim:    #008F11;
+  --red:         #FF0000;
+  --amber:       #FFBF00;
+  --white:       #E8FFE8;
+  --font-mono:   'Share Tech Mono', 'Courier New', monospace;
+  --font-title:  'VT323', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── Matrix Rain Canvas ── */
+#matrix-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+/* ── Glitch/Noise overlay canvas ── */
+#noise-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+/* ── Page Wrapper ── */
+.page {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ── Terminal Container ── */
+.terminal {
+  width: 100%;
+  max-width: 780px;
+  border: 1px solid var(--green-dim);
+  box-shadow: 0 0 30px var(--green-glow), inset 0 0 20px rgba(0,255,65,0.03);
+  padding: 2.5rem 2.5rem 2rem;
+  position: relative;
+  background: rgba(0,0,0,0.85);
+}
+
+.terminal::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+}
+
+/* ── Terminal Header Bar ── */
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--green-dark);
+}
+.terminal-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--green-dark);
+  border: 1px solid var(--green-dim);
+}
+.terminal-dot.active { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.terminal-title {
+  flex: 1;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  letter-spacing: 0.15em;
+}
+
+/* ── Typography ── */
+h1, h2 {
+  font-family: var(--font-title);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+h1 { font-size: clamp(1.6rem, 5vw, 2.8rem); color: var(--green); margin-bottom: 1rem; }
+h2 { font-size: clamp(1.2rem, 3vw, 1.8rem); color: var(--green-dim); margin-bottom: 1rem; }
+
+.stage-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+/* ── Prompt Lines ── */
+.prompt-block {
+  margin: 1.2rem 0;
+  line-height: 1.9;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+.prompt-block p::before { content: '> '; color: var(--green); }
+.prompt-block p.no-arrow::before { content: '  '; }
+.prompt-block p.highlight { color: var(--text); }
+.prompt-block p.code {
+  color: var(--amber);
+  letter-spacing: 0.12em;
+  margin: 0.3rem 0;
+}
+
+/* ── Input Fields ── */
+.input-group {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.input-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  letter-spacing: 0.15em;
+}
+.matrix-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--green-dim);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  padding: 0.5rem 0.2rem;
+  width: 100%;
+  outline: none;
+  caret-color: var(--green);
+  letter-spacing: 0.1em;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.matrix-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 4px 12px -4px var(--green-glow);
+}
+.matrix-input::placeholder { color: var(--green-dark); }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--green-dim);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0.6rem 1.4rem;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,255,65,0.12), transparent);
+  transition: left 0.4s;
+}
+.btn:hover { border-color: var(--green); box-shadow: 0 0 18px var(--green-glow); }
+.btn:hover::before { left: 100%; }
+.btn:active { transform: scale(0.98); }
+
+.btn-primary { border-color: var(--green); background: rgba(0,255,65,0.07); }
+.btn-danger  { border-color: var(--red);   color: var(--red); }
+
+/* ── Feedback Messages ── */
+.feedback {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  border-left: 2px solid;
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+.feedback.show { display: block; }
+.feedback.success { border-color: var(--green); color: var(--green); background: rgba(0,255,65,0.05); }
+.feedback.error   { border-color: var(--red);   color: var(--red);   background: rgba(255,0,0,0.05); }
+
+/* ── Progress Bar ── */
+.progress-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+}
+.progress-segment {
+  flex: 1;
+  height: 3px;
+  background: var(--green-dark);
+  transition: background 0.5s;
+}
+.progress-segment.done    { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.progress-segment.current { background: var(--green-dim); animation: pulse-bar 1.5s infinite; }
+
+@keyframes pulse-bar {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Scanline Overlay ── */
+.scanlines {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+}
+
+/* ── Glitch Title ── */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+.glitch::before {
+  color: #0ff;
+  animation: glitch1 3s infinite linear;
+  text-shadow: 2px 0 #0ff;
+}
+.glitch::after {
+  color: #f0f;
+  animation: glitch2 3s infinite linear;
+  text-shadow: -2px 0 #f0f;
+}
+@keyframes glitch1 {
+  0%   { clip: rect(0,900px,0,0);    transform: translate(-2px); }
+  5%   { clip: rect(15px,900px,30px,0); transform: translate(2px); }
+  10%  { clip: rect(60px,900px,70px,0); transform: translate(-1px); }
+  15%  { clip: rect(0,900px,0,0); }
+  100% { clip: rect(0,900px,0,0); }
+}
+@keyframes glitch2 {
+  0%   { clip: rect(0,900px,0,0); transform: translate(2px); }
+  7%   { clip: rect(40px,900px,55px,0); transform: translate(-2px); }
+  12%  { clip: rect(5px,900px,20px,0); transform: translate(1px); }
+  18%  { clip: rect(0,900px,0,0); }
+  100% { clip: rect(0,900px,0,0); }
+}
+
+/* ── Typing Cursor ── */
+.cursor::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+  color: var(--green);
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ── Image Display ── */
+.stage-image {
+  width: 100%;
+  max-width: 480px;
+  margin: 1rem auto;
+  display: block;
+  border: 1px solid var(--green-dark);
+  filter: sepia(1) hue-rotate(90deg) brightness(0.9);
+}
+
+/* ── ASCII Rabbit ── */
+.ascii-rabbit {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  font-size: 0.6rem;
+  line-height: 1.2;
+  color: var(--green-dark);
+  transition: color 0.3s, text-shadow 0.3s;
+  cursor: pointer;
+  z-index: 100;
+  white-space: pre;
+  opacity: 0.4;
+}
+.ascii-rabbit:hover {
+  color: var(--green);
+  text-shadow: 0 0 10px var(--green);
+  opacity: 1;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.6s ease forwards; }
+
+@keyframes typeIn {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* ── Final Reveal Box ── */
+.final-box {
+  background: rgba(0, 20, 0, 0.9);
+  border: 1px solid var(--green);
+  box-shadow: 0 0 40px var(--green-glow);
+  padding: 2rem;
+  white-space: pre-wrap;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--white);
+  max-height: 60vh;
+  overflow-y: auto;
+  animation: fadeIn 1s ease;
+  font-family: var(--font-mono);
+}
+.final-box::-webkit-scrollbar { width: 4px; }
+.final-box::-webkit-scrollbar-track { background: var(--bg); }
+.final-box::-webkit-scrollbar-thumb { background: var(--green-dim); }
+
+/* ── Pill Choice (Stage 1) ── */
+.pill-container {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+.pill {
+  width: 80px; height: 140px;
+  border-radius: 40px;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.pill:hover { transform: scale(1.06); }
+.pill.red { border-color: var(--red); color: var(--red); box-shadow: 0 0 20px rgba(255,0,0,0.3); }
+.pill.blue { border-color: #0066FF; color: #0066FF; box-shadow: 0 0 20px rgba(0,102,255,0.3); }
+.pill.red:hover   { box-shadow: 0 0 35px rgba(255,0,0,0.5); }
+.pill.blue:hover  { box-shadow: 0 0 35px rgba(0,102,255,0.5); }
+
+/* ── Hidden pixel (Stage 1) ── */
+.pixel-field {
+  position: relative;
+  background: #000;
+  border: 1px solid var(--green-dark);
+  height: 200px;
+  cursor: crosshair;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+#hidden-pixel {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: #003300;
+  cursor: pointer;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.pixel-hint {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* ── Audio Player ── */
+.audio-player {
+  background: rgba(0,20,0,0.6);
+  border: 1px solid var(--green-dark);
+  padding: 1rem;
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.audio-player audio { flex: 1; filter: sepia(1) hue-rotate(90deg); }
+
+/* ── Download Button ── */
+.btn-download {
+  margin-top: 1rem;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.btn-download:hover { box-shadow: 0 0 18px rgba(255,191,0,0.3); }
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .terminal { padding: 1.5rem 1.2rem; }
+  h1 { font-size: 1.6rem; }
+  .pill-container { gap: 2rem; }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МАТРИЦА // ЭТАП 4</title>
+<link rel="stylesheet" href="css/matrix.css">
+<style>
+  .oracle-room {
+    background: rgba(8,4,0,0.9);
+    border: 1px solid rgba(255,191,0,0.2);
+    padding: 1.2rem 1.4rem;
+    margin: 1rem 0;
+  }
+  .oracle-room::before {
+    content: '☽ КОМНАТА ПИФИИ ☾';
+    display: block;
+    text-align: center;
+    font-size: 0.58rem;
+    letter-spacing: 0.4em;
+    color: rgba(255,191,0,0.4);
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255,191,0,0.1);
+  }
+  .oracle-text { font-size: 0.8rem; color: #CC9944; line-height: 2; font-style: italic; }
+  .oracle-text strong { color: var(--amber); font-style: normal; }
+  .freq-line {
+    display: flex; align-items: center; gap: 1rem;
+    border: 1px solid var(--green-dark);
+    background: rgba(0,15,0,0.8);
+    padding: 0.5rem 1rem; margin: 0.8rem 0; font-size: 0.72rem;
+  }
+  .freq-val { font-family:'VT323',monospace; font-size:1.4rem; color:var(--green); text-shadow:0 0 8px var(--green); }
+  .dot { width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse-dot 1.2s ease-in-out infinite; }
+  .dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+  @keyframes pulse-dot{0%,100%{opacity:.3}50%{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="ascii-rabbit"> /\ /\<br>( o.o )<br> > ^ <</div>
+<div class="page">
+  <div class="terminal fade-in">
+    <div class="terminal-header">
+      <div class="terminal-dot active"></div><div class="terminal-dot active"></div><div class="terminal-dot active"></div>
+      <span class="terminal-title">NEBUCHADNEZZAR OS // ПРОРОЧЕСТВО</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-segment done"></div><div class="progress-segment done"></div>
+      <div class="progress-segment done"></div><div class="progress-segment current"></div>
+      <div class="progress-segment"></div><div class="progress-segment"></div>
+      <div class="progress-segment"></div><div class="progress-segment"></div>
+    </div>
+    <p class="stage-label">// ЭТАП 04 ИЗ 08 //</p>
+    <h1 class="glitch" data-text="ГОЛОС ПИФИИ">ГОЛОС ПИФИИ</h1>
+
+    <div class="freq-line">
+      <span class="freq-val">101.0 FM</span>
+      <span style="color:var(--text-dim)">СИГНАЛ ПЕРЕХВАЧЕН</span>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+
+    <div class="oracle-room">
+      <div class="oracle-text">
+        На кухне пахнет печеньем.<br>
+        Она смотрит на тебя, прежде чем ты успеваешь сказать слово.<br>
+        <br>
+        <strong>«Ты видишь?»</strong>
+      </div>
+    </div>
+
+    <div class="prompt-block">
+      <p>ЗАПИСЬ ПЕРЕХВАЧЕНА.</p>
+      <p class="no-arrow">&nbsp;</p>
+    </div>
+
+    <div class="audio-player">
+      <span style="font-size:1.3rem;">📻</span>
+      <div style="flex:1">
+        <p style="font-size:0.68rem;color:var(--text-dim);margin-bottom:0.4rem;">pythia_prophecy.wav</p>
+        <audio controls style="width:100%;height:32px;">
+          <source src="audio/pythia_prophecy.wav" type="audio/wav">
+        </audio>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">&gt; СЛОВО:</label>
+      <input class="matrix-input" id="answer" type="text" placeholder="______"
+             maxlength="30" autocomplete="off" spellcheck="false"
+             onkeydown="if(event.key==='Enter')checkAnswer()">
+    </div>
+    <div style="margin-top:1rem;">
+      <button class="btn btn-primary" onclick="checkAnswer()">[ ПРИНЯТЬ ]</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+<script src="js/matrix-core.js"></script>
+<script>
+const ANSWER='КРОЛИК';
+function checkAnswer(){
+  const val=norm(document.getElementById('answer').value);
+  const fb=document.getElementById('feedback');
+  if(val===ANSWER){
+    showFeedback(fb,'success','[ '+ANSWER+' ]<br>ПИФИЯ ЗНАЛА. ЗАПОМНИ.<br><br>ПЕРЕХОД...');
+    markDone(4); localStorage.setItem('word_4',ANSWER);
+    document.getElementById('answer').disabled=true; goToStage(5);
+  } else { showFeedback(fb,'error',randErr()); document.getElementById('answer').value=''; document.getElementById('answer').focus(); }
+}
+</script>
+</body>
+</html>

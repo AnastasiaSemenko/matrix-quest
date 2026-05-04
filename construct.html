@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МАТРИЦА // ЭТАП 3</title>
+<link rel="stylesheet" href="css/matrix.css">
+<style>
+  .tank-msg {
+    background: rgba(0,25,0,0.7);
+    border: 1px solid var(--green-dark);
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0;
+    font-size: 0.78rem;
+    line-height: 1.9;
+  }
+  .tank-msg::before {
+    content: 'ТАНК // ОПЕРАТИВНИК // ЗАШИФРОВАННЫЙ КАНАЛ';
+    display: block;
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    color: var(--green-dim);
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--green-dark);
+  }
+</style>
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="ascii-rabbit"> /\ /\<br>( o.o )<br> > ^ <</div>
+<div class="page">
+  <div class="terminal fade-in">
+    <div class="terminal-header">
+      <div class="terminal-dot active"></div><div class="terminal-dot active"></div><div class="terminal-dot active"></div>
+      <span class="terminal-title">NEBUCHADNEZZAR OS // КОНСТРУКТ</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-segment done"></div><div class="progress-segment done"></div>
+      <div class="progress-segment current"></div>
+      <div class="progress-segment"></div><div class="progress-segment"></div>
+      <div class="progress-segment"></div><div class="progress-segment"></div>
+      <div class="progress-segment"></div>
+    </div>
+    <p class="stage-label">// ЭТАП 03 ИЗ 08 //</p>
+    <h1 class="glitch" data-text="КОНСТРУКТ">КОНСТРУКТ</h1>
+
+    <p class="no-arrow">Танк передал файл. Данные есть. Но не там, где ты ищешь.</p>
+    <div class="tank-msg">
+      Это Танк. Слушай.<br>
+      Я передаю файл из архивов конструкта.<br>
+      Снаружи — симуляция. Но данные есть везде.<br>
+      Даже там, куда агенты не смотрят.
+    </div>
+
+    <div class="prompt-block">
+      <p class="code">construct_simulation.png</p>
+      <p class="no-arrow">&nbsp;</p>
+    </div>
+
+    <img src="img/construct_simulation.png" class="stage-image" alt="construct_simulation.png">
+
+    <div class="input-group">
+      <label class="input-label">&gt; СКРЫТОЕ СЛОВО:</label>
+      <input class="matrix-input" id="answer" type="text" placeholder="_____"
+             maxlength="20" autocomplete="off" spellcheck="false"
+             onkeydown="if(event.key==='Enter')checkAnswer()">
+    </div>
+    <div style="margin-top:1rem;">
+      <button class="btn btn-primary" onclick="checkAnswer()">[ ПОДТВЕРДИТЬ ]</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+<script src="js/matrix-core.js"></script>
+<script>
+const ANSWER='АГЕНТ';
+function checkAnswer(){
+  const val=norm(document.getElementById('answer').value);
+  const fb=document.getElementById('feedback');
+  if(val===ANSWER){
+    showFeedback(fb,'success','[ '+ANSWER+' ]<br>ТАНК: «Есть.» ЗАПОМНИ.<br><br>ПЕРЕХОД...');
+    markDone(3); localStorage.setItem('word_3',ANSWER);
+    document.getElementById('answer').disabled=true; goToStage(4);
+  } else { showFeedback(fb,'error',randErr()); document.getElementById('answer').value=''; document.getElementById('answer').focus(); }
+}
+</script>
+</body>
+</html>
